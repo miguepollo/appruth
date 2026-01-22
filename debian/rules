@@ -1,0 +1,46 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --with=systemd
+
+override_dh_auto_build:
+	# No hay nada que compilar
+
+override_dh_auto_install:
+	# Crear directorios de instalación
+	dh_installdirs
+
+	# Instalar la aplicación en /opt/appruth
+	# Copiar archivos de la aplicación
+	install -d $(CURDIR)/debian/appruth/opt/appruth
+	install -d $(CURDIR)/debian/appruth/opt/appruth/templates
+	install -d $(CURDIR)/debian/appruth/opt/appruth/static
+
+	install -m 644 app.py $(CURDIR)/debian/appruth/opt/appruth/
+	install -m 644 requirements.txt $(CURDIR)/debian/appruth/opt/appruth/
+	install -m 644 templates/index.html $(CURDIR)/debian/appruth/opt/appruth/templates/
+	install -m 644 static/style.css $(CURDIR)/debian/appruth/opt/appruth/static/
+	install -m 644 static/script.js $(CURDIR)/debian/appruth/opt/appruth/static/
+
+	# Crear directorio de uploads
+	install -d -m 777 $(CURDIR)/debian/appruth/opt/appruth/uploads
+
+	# Instalar el wrapper para iniciar la app
+	install -d $(CURDIR)/debian/appruth/usr/bin
+	install -m 755 debian/appruth-wrapper $(CURDIR)/debian/appruth/usr/bin/appruth
+
+	# Instalar servicio systemd
+	install -d $(CURDIR)/debian/appruth/lib/systemd/system
+	install -m 644 debian/appruth.service $(CURDIR)/debian/appruth/lib/systemd/system/appruth.service
+
+	# Instalar configuración
+	install -d $(CURDIR)/debian/appruth/etc/appruth
+	install -m 644 debian/config.toml $(CURDIR)/debian/appruth/etc/appruth/config.toml
+
+override_dh_systemd_start:
+	dh_systemd_start --no-start
+
+override_dh_fixperms:
+	dh_fixperms
+	# Asegurar permisos de escritura en uploads
+	chmod 777 $(CURDIR)/debian/appruth/opt/appruth/uploads

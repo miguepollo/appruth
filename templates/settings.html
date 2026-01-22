@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - AppRuth</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/settings.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <nav class="nav">
+                <a href="/" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                    </svg>
+                    Volver
+                </a>
+                <h1>Configuración</h1>
+                <div class="nav-spacer"></div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <!-- Sección: Impresora -->
+            <div class="card">
+                <div class="card-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                        <path d="M6 14h12v8H6z"/>
+                    </svg>
+                    <h2>Impresora</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="printerName">Nombre de la impresora</label>
+                    <div class="input-with-button">
+                        <input type="text" id="printerName" class="input" value="RicohLinux">
+                        <button class="btn-secondary" id="btnRefreshPrinters">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4v6h-6M1 20v-6h6"/>
+                                <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="help-text">Nombre de la impresora configurada en CUPS</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Impresoras disponibles</label>
+                    <div class="printers-list" id="printersList">
+                        <div class="printers-loading">Cargando impresoras...</div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="btnTestPrinter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    Probar conexión
+                </button>
+            </div>
+
+            <!-- Sección: Valores por defecto -->
+            <div class="card">
+                <div class="card-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    </svg>
+                    <h2>Valores por defecto</h2>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userCode">Código de usuario</label>
+                        <input type="text" id="userCode" class="input" value="0312" maxlength="10">
+                        <p class="help-text">Código de usuario para la impresora</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxCopies">Máximo de copias</label>
+                        <input type="number" id="maxCopies" class="input" value="100" min="1" max="1000">
+                        <p class="help-text">Límite de copias permitidas (1-1000)</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxFileSize">Tamaño máximo de archivo (MB)</label>
+                    <input type="number" id="maxFileSize" class="input" value="100" min="1" max="500">
+                    <p class="help-text">Tamaño máximo de archivo a aceptar (1-500 MB)</p>
+                </div>
+            </div>
+
+            <!-- Sección: Servidor -->
+            <div class="card">
+                <div class="card-header">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                        <line x1="6" y1="6" x2="6.01" y2="6"/>
+                        <line x1="6" y1="18" x2="6.01" y2="18"/>
+                    </svg>
+                    <h2>Servidor</h2>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="serverHost">Host</label>
+                        <input type="text" id="serverHost" class="input" value="0.0.0.0">
+                        <p class="help-text">Dirección de escucha (0.0.0.0 = todas)</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serverPort">Puerto</label>
+                        <input type="number" id="serverPort" class="input" value="5000" min="1024" max="65535">
+                        <p class="help-text">Puerto del servidor web</p>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="debugMode">
+                        <span>Modo debug</span>
+                    </label>
+                    <p class="help-text">Activar solo para desarrollo</p>
+                </div>
+
+                <div class="warning-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <p>Al cambiar la configuración del servidor, necesitarás reiniciar la aplicación</p>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="actions">
+                <button class="btn-save" id="btnSave">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+                        <polyline points="17 21 17 13 7 13 7 21"/>
+                        <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                    Guardar cambios
+                </button>
+            </div>
+        </main>
+
+        <div class="toast" id="toast">
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="/static/settings.js"></script>
+</body>
+</html>

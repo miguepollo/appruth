@@ -1,0 +1,25 @@
+[Unit]
+Description=AppRuth - Web Printing Service
+After=network.target cups.service
+Wants=cups.service
+
+[Service]
+Type=simple
+User=appruth
+Group=appruth
+WorkingDirectory=/opt/appruth
+ExecStart=/usr/bin/python3 /opt/appruth/app.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/appruth/uploads /var/tmp
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,62 @@
+#!/bin/bash
+set -e
+
+case "$1" in
+    configure)
+        # Crear usuario del sistema si no existe
+        if ! id appruth &>/dev/null; then
+            adduser --system --no-create-home --group --gecos "AppRuth Printing Service" appruth
+        fi
+
+        # Añadir usuario al grupo lp para acceso a impresoras
+        usermod -a -G lp appruth 2>/dev/null || true
+
+        # Establecer permisos correctos
+        chown -R appruth:appruth /opt/appruth/uploads 2>/dev/null || true
+        chmod 775 /opt/appruth/uploads 2>/dev/null || true
+
+        # Instalar dependencias Python si no están instaladas
+        if [ -f /opt/appruth/requirements.txt ]; then
+            python3 -m pip install -q -r /opt/appruth/requirements.txt 2>/dev/null || \
+            apt-get install -y -qq python3-flask 2>/dev/null || true
+        fi
+
+        # Habilitar y iniciar el servicio
+        if systemctl is-enabled appruth.service 2>/dev/null; then
+            systemctl daemon-reload
+            systemctl restart appruth.service
+        else
+            systemctl daemon-reload
+            systemctl enable appruth.service
+            systemctl start appruth.service
+        fi
+
+        echo ""
+        echo "=============================================="
+        echo "  AppRuth instalado correctamente"
+        echo "=============================================="
+        echo ""
+        echo "  La aplicación está disponible en:"
+        echo "  http://localhost:5000"
+        echo ""
+        echo "  Comandos útiles:"
+        echo "    sudo systemctl start appruth    - Iniciar servicio"
+        echo "    sudo systemctl stop appruth     - Detener servicio"
+        echo "    sudo systemctl restart appruth  - Reiniciar servicio"
+        echo "    sudo systemctl status appruth   - Ver estado"
+        echo ""
+        echo "  Configuración: /etc/appruth/config.json"
+        echo "=============================================="
+        echo ""
+        ;;
+
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+
+    *)
+        echo "postinst called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
+
+exit 0

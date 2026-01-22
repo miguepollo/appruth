@@ -1,0 +1,21 @@
+# Configuración de AppRuth
+
+[printer]
+# Nombre de la impresora configurada en CUPS
+name = "RicohLinux"
+
+[server]
+# Puerto donde escucha la aplicación
+port = 5000
+# Host (0.0.0.0 para escuchar en todas las interfaces)
+host = "0.0.0.0"
+# Modo debug (desactivar en producción)
+debug = false
+
+[defaults]
+# Código de usuario por defecto
+user_code = "0312"
+# Número máximo de copias permitidas
+max_copies = 100
+# Tamaño máximo de archivo en MB
+max_file_size = 100

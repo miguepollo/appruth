@@ -1,0 +1,27 @@
+#!/bin/bash
+# Wrapper para ejecutar AppRuth
+
+case "$1" in
+    start)
+        sudo systemctl start appruth
+        echo "AppRuth iniciado"
+        ;;
+    stop)
+        sudo systemctl stop appruth
+        echo "AppRuth detenido"
+        ;;
+    restart)
+        sudo systemctl restart appruth
+        echo "AppRuth reiniciado"
+        ;;
+    status)
+        sudo systemctl status appruth
+        ;;
+    logs)
+        sudo journalctl -u appruth -f
+        ;;
+    *)
+        echo "Uso: appruth {start|stop|restart|status|logs}"
+        exit 1
+        ;;
+esac

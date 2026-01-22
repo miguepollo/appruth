@@ -1,0 +1,9 @@
+appruth (1.0.0) unstable; urgency=medium
+
+  * Versión inicial
+  * Interfaz web moderna para impresión Ricoh
+  * Soporte para PDF, imágenes y TXT
+  * Configuración de copias, color y duplex
+  * Servicio systemd para inicio automático
+
+ -- AppRuth <contact@appruth.local>  Wed, 22 Jan 2026 17:00:00 +0000
