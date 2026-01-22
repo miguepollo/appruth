@@ -148,7 +148,7 @@ async function testPrinter() {
 async function saveConfig() {
     const newConfig = {
         printer_name: elements.printerName.value.trim(),
-        default_user_code: elements.userCode.value.trim(),
+        // El código de usuario es fijo, no se envía
         max_copies: parseInt(elements.maxCopies.value),
         max_file_size_mb: parseInt(elements.maxFileSize.value),
         server_host: elements.serverHost.value.trim(),

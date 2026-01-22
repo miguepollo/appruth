@@ -8,7 +8,7 @@ Interfaz web moderna para imprimir archivos en impresoras Ricoh (o cualquier imp
 - Configurar número de copias (1-100)
 - Impresión en blanco y negro o color
 - Impresión a una cara o doble cara
-- Código de usuario configurable para autenticación en impresoras Ricoh
+- **Código de usuario fijo** (`0312`) para autenticación en impresoras Ricoh (no modificable)
 - Interfaz responsive para móvil y escritorio
 - Configuración persistente mediante interfaz web
 - Empaquetado como servicio systemd
@@ -134,7 +134,6 @@ El archivo de configuración se puede crear/editar manualmente o desde la interf
 ```json
 {
   "printer_name": "RicohLinux",
-  "default_user_code": "0312",
   "max_copies": 100,
   "max_file_size_mb": 100,
   "server_port": 5000,
@@ -142,6 +141,8 @@ El archivo de configuración se puede crear/editar manualmente o desde la interf
   "debug": false
 }
 ```
+
+> **Nota:** El código de usuario (`0312`) está fijo en el código y no se puede modificar desde la configuración. Este valor se define en `app.py` como constante `USER_CODE`.
 
 ## Configuración de la Impresora
 
@@ -177,7 +178,7 @@ sudo systemctl restart appruth
 
 ## Comandos lp utilizados
 
-La app genera comandos `lp` con las opciones seleccionadas:
+La app genera comandos `lp` con las opciones seleccionadas. El código de usuario (`0312`) se incluye automáticamente en todos los trabajos de impresión:
 
 ```bash
 # Blanco y negro, una cara
@@ -186,6 +187,8 @@ lp -d RicohLinux -o ColorModel=Gray -o UserCode=0312 -n 1 -o sides=one-sided arc
 # Color, doble cara
 lp -d RicohLinux -o ColorModel=Color -o UserCode=0312 -n 2 -o sides=two-sided-long-edge archivo.pdf
 ```
+
+> **Importante:** El código `UserCode=0312` está harcodeado en la aplicación y se ignora cualquier valor que el usuario intente enviar desde el frontend.
 
 ### Nota sobre el modo de color
 
@@ -201,11 +204,44 @@ Valores alternativos comunes:
 - `ColorModel=KGray` o `ColorModel=Black` (blanco y negro)
 - `ColorModel=CMYK` o `ColorModel=RGB` (color)
 
+## Código de Usuario
+
+El código de usuario para autenticación en impresoras Ricoh está **fijo** en `0312` y no puede modificarse.
+
+### ¿Por qué es fijo?
+
+El código de usuario está definido como constante en el código fuente (`app.py`) para garantizar que:
+
+1. Todos los trabajos de impresión usen el mismo código de autorización
+2. No sea posible cambiar el código desde la interfaz web
+3. El código se mantenga consistente incluso si se reinstala o actualiza la configuración
+
+### Cambiar el código de usuario
+
+Si necesitas usar un código diferente, debes modificar el código fuente:
+
+1. Edita el archivo `app.py`:
+   ```python
+   # Línea ~36
+   USER_CODE = '0312'  # Cambia este valor
+   ```
+
+2. Si usas el paquete .deb, reconstrúyelo:
+   ```bash
+   ./build-deb.sh
+   sudo dpkg -i appruth_1.0.0_all.deb
+   ```
+
+3. Reinicia el servicio:
+   ```bash
+   sudo systemctl restart appruth
+   ```
+
 ## Estructura del Proyecto
 
 ```
 appruth/
-├── app.py                  # Backend Flask principal
+├── app.py                  # Backend Flask principal (USER_CODE definido aquí)
 ├── requirements.txt        # Dependencias Python
 ├── start.sh               # Script de inicio para desarrollo
 ├── build-deb.sh           # Script para construir paquete .deb
@@ -215,15 +251,16 @@ appruth/
 │   ├── postinst          # Script post-instalación
 │   ├── prerm             # Script pre-remoción
 │   ├── appruth-wrapper   # Wrapper de comandos
-│   └── appruth.service   # Archivo de servicio systemd
+│   ├── appruth.service   # Archivo de servicio systemd
+│   └── config.toml       # Configuración de referencia (código fijo)
 ├── templates/             # Plantillas HTML
-│   ├── index.html        # Interfaz principal
-│   └── settings.html     # Página de configuración
+│   ├── index.html        # Interfaz principal (código readonly)
+│   └── settings.html     # Página de configuración (código disabled)
 ├── static/                # Archivos estáticos
 │   ├── style.css         # Estilos principales
 │   ├── settings.css      # Estilos de configuración
 │   ├── script.js         # Lógica del frontend
-│   └── settings.js       # Lógica de configuración
+│   └── settings.js       # Lógica de configuración (no envía código)
 └── uploads/               # Directorio temporal para archivos
 ```
 

@@ -13,7 +13,7 @@ host = "0.0.0.0"
 debug = false
 
 [defaults]
-# Código de usuario por defecto
+# Código de usuario (FIJO - no se puede cambiar)
 user_code = "0312"
 # Número máximo de copias permitidas
 max_copies = 100

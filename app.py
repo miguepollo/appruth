@@ -25,13 +25,15 @@ else:
 # Configuración por defecto
 DEFAULT_CONFIG = {
     'printer_name': 'RicohLinux',
-    'default_user_code': '0312',
     'max_copies': 100,
     'max_file_size_mb': 100,
     'server_port': 5000,
     'server_host': '0.0.0.0',
     'debug': False
 }
+
+# Código de usuario fijo (no configurable)
+USER_CODE = '0312'
 
 # Configuración global
 current_config = {}
@@ -123,8 +125,8 @@ def print_file(file_path, copies=1, color=False, duplex=False, user_code=None):
     """
     Ejecuta el comando lp con las opciones especificadas
     """
-    if user_code is None:
-        user_code = current_config['default_user_code']
+    # Usar siempre el código fijo
+    user_code = USER_CODE
 
     # Construir el comando lp
     cmd = [
@@ -181,21 +183,30 @@ def print_file(file_path, copies=1, color=False, duplex=False, user_code=None):
 
 @app.route('/')
 def index():
-    return render_template('index.html', config=current_config)
+    # Incluir el código fijo para visualización
+    template_config = current_config.copy()
+    template_config['default_user_code'] = USER_CODE
+    return render_template('index.html', config=template_config)
 
 
 @app.route('/settings')
 def settings():
-    return render_template('settings.html', config=current_config)
+    # Incluir el código fijo para visualización
+    template_config = current_config.copy()
+    template_config['default_user_code'] = USER_CODE
+    return render_template('settings.html', config=template_config)
 
 
 @app.route('/api/config', methods=['GET'])
 def get_config():
     """Obtiene configuración actual"""
     load_config()
+    # Incluir el código fijo solo para visualización (no se puede modificar)
+    response_config = current_config.copy()
+    response_config['default_user_code'] = USER_CODE
     return jsonify({
         'success': True,
-        'config': current_config
+        'config': response_config
     })
 
 
@@ -204,6 +215,10 @@ def update_config():
     """Actualiza configuración"""
     try:
         new_config = request.json
+
+        # El código de usuario no se puede cambiar, eliminar si está presente
+        if 'default_user_code' in new_config:
+            del new_config['default_user_code']
 
         # Validaciones
         if 'printer_name' in new_config and not new_config['printer_name'].strip():
@@ -304,7 +319,8 @@ def print_document():
         copies = int(request.form.get('copies', 1))
         color = request.form.get('color', 'false').lower() == 'true'
         duplex = request.form.get('duplex', 'false').lower() == 'true'
-        user_code = request.form.get('user_code', current_config['default_user_code'])
+        # El código de usuario es fijo, se ignora cualquier valor del formulario
+        user_code = USER_CODE
 
         if copies < 1 or copies > current_config['max_copies']:
             return jsonify({'success': False, 'error': f'El número de copias debe estar entre 1 y {current_config["max_copies"]}'}), 400

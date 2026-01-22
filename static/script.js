@@ -180,13 +180,10 @@ elements.btnDuplex.addEventListener('click', () => {
     updateDuplexButtons();
 });
 
-// ===== EVENT LISTENERS - USER CODE =====
-// Inicializar userCode desde el valor del input
-state.userCode = elements.userCode.value || '';
-
-elements.userCode.addEventListener('input', (e) => {
-    state.userCode = e.target.value;
-});
+// ===== CÓDIGO DE USUARIO =====
+// El código de usuario es fijo (0312) y no se puede modificar
+// El input es readonly, el valor se usa solo para visualización
+state.userCode = elements.userCode.value || '0312';
 
 // ===== IMPRIMIR =====
 async function printDocument() {
