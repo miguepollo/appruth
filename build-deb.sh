@@ -3,7 +3,7 @@
 
 set -e
 
-VERSION="1.0.0"
+VERSION="1.2.4"
 PACKAGE="appruth"
 WORK_DIR="$(pwd)"
 BUILD_DIR="${WORK_DIR}/build"
@@ -42,15 +42,19 @@ echo "📄 Copiando archivos..."
 cp app.py "${BUILD_DIR}/opt/appruth/"
 cp requirements.txt "${BUILD_DIR}/opt/appruth/"
 cp templates/*.html "${BUILD_DIR}/opt/appruth/templates/"
-cp static/*.css "${BUILD_DIR}/opt/appruth/static/"
-cp static/*.js "${BUILD_DIR}/opt/appruth/static/"
+cp static/* "${BUILD_DIR}/opt/appruth/static/"
+
+# Copiar archivos de configuración opcionales si existen
+if [ -f debian/config.toml ]; then
+    cp debian/config.toml "${BUILD_DIR}/etc/appruth/"
+fi
 
 # Copiar scripts de control
 cp debian/postinst "${BUILD_DIR}/DEBIAN/"
 cp debian/prerm "${BUILD_DIR}/DEBIAN/"
 cp debian/appruth-wrapper "${BUILD_DIR}/usr/bin/appruth"
 cp debian/appruth.service "${BUILD_DIR}/lib/systemd/system/"
-# Nota: config.json se crea automáticamente en la primera ejecución
+
 
 # Crear archivo de control DEBIAN
 cat > "${BUILD_DIR}/DEBIAN/control" << EOF
@@ -59,9 +63,9 @@ Version: ${VERSION}
 Section: utils
 Priority: optional
 Architecture: all
-Depends: python3, python3-flask, cups-client, adduser
-Maintainer: AppRuth <contact@appruth.local>
-Description: Interfaz web para impresión Ricoh
+Depends: python3, python3-flask, python3-img2pdf, cups-client, adduser
+Maintainer: Gatitotecnico <gatitotecnico4@gmail.com>
+Description: Inter3para impresión Ricoh
  AppRuth es una aplicación web moderna que permite imprimir archivos
  en impresoras Ricoh configuradas en CUPS.
  .
@@ -115,8 +119,8 @@ echo "Tamaño: $(du -h "${DEB_FILE}" | cut -f1)"
 echo ""
 echo "Para instalar:"
 echo "  sudo dpkg -i ${DEB_FILE}"
-echo "  sudo apt-get install -f  # Por si falta dependencias"
+echo "  sudo apt-get install -f -y # Por si falta dependencias"
 echo ""
 echo "Para desinstalar:"
-echo "  sudo apt-get remove appruth"
+echo "  sudo apt purge appruth"
 echo ""

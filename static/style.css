@@ -19,6 +19,33 @@
     --transition: all 0.2s ease;
 }
 
+/* ===== DARK MODE VARIABLES ===== */
+body.dark-mode {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-secondary: #94a3b8;
+    --primary-light: #1e1b4b;
+}
+
+body.dark-mode .drop-zone {
+    background: #1e293b;
+}
+
+body.dark-mode .drop-zone:hover, body.dark-mode .drop-zone.dragover {
+    background: var(--primary-light);
+}
+
+body.dark-mode .input-text, body.dark-mode .copies-control input {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-mode .btn-copy {
+    background: #0f172a;
+}
+
 /* ===== RESET & BASE ===== */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -102,6 +129,10 @@ body {
     background: var(--primary-light);
     color: var(--primary);
     transform: rotate(45deg);
+}
+
+.btn-settings.btn-no-rotate:hover {
+    transform: none;
 }
 
 .btn-settings svg {

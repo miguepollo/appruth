@@ -21,33 +21,32 @@ case "$1" in
             apt-get install -y -qq python3-flask 2>/dev/null || true
         fi
 
-        # Habilitar y iniciar el servicio
-        if systemctl is-enabled appruth.service 2>/dev/null; then
-            systemctl daemon-reload
-            systemctl restart appruth.service
-        else
-            systemctl daemon-reload
-            systemctl enable appruth.service
-            systemctl start appruth.service
-        fi
+        # Crear directorio de configuración si no existe
+        mkdir -p /etc/appruth
+        chown appruth:appruth /etc/appruth
+        chmod 755 /etc/appruth
+
+        # Habilitar e iniciar el servicio
+        systemctl daemon-reload
+        systemctl enable appruth.service
+        systemctl restart appruth.service || true
 
         echo ""
         echo "=============================================="
         echo "  AppRuth instalado correctamente"
         echo "=============================================="
         echo ""
-        echo "  La aplicación está disponible en:"
-        echo "  http://localhost:5000"
+        echo "  La aplicación está ejecutándose en el servicio 'appruth'"
+        echo "  URL: http://localhost:5000"
         echo ""
-        echo "  Comandos útiles:"
-        echo "    sudo systemctl start appruth    - Iniciar servicio"
-        echo "    sudo systemctl stop appruth     - Detener servicio"
-        echo "    sudo systemctl restart appruth  - Reiniciar servicio"
+        echo "  Comandos para gestionar el servicio:"
         echo "    sudo systemctl status appruth   - Ver estado"
-        echo ""
-        echo "  Configuración: /etc/appruth/config.json"
+        echo "    sudo systemctl restart appruth  - Reiniciar"
+        echo "    sudo systemctl stop appruth     - Detener"
+        echo "    appruth logs                    - Ver logs en tiempo real"
         echo "=============================================="
         echo ""
+
         ;;
 
     abort-upgrade|abort-remove|abort-deconfigure)

@@ -9,7 +9,7 @@ Vcs-Git: https://github.com/appruth/appruth.git
 
 Package: appruth
 Architecture: all
-Depends: python3, python3-flask, cups-client, adduser
+Depends: python3, python3-flask, python3-img2pdf, cups-client, adduser
 Recommends: cups
 Description: Interfaz web para impresión Ricoh
  AppRuth es una aplicación web moderna que permite imprimir archivos

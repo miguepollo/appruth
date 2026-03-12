@@ -9,7 +9,7 @@ User=appruth
 Group=appruth
 WorkingDirectory=/opt/appruth
 ExecStart=/usr/bin/python3 /opt/appruth/app.py
-Restart=on-failure
+Restart=always
 RestartSec=5
 StandardOutput=journal
 StandardError=journal
@@ -17,9 +17,10 @@ StandardError=journal
 # Security hardening
 NoNewPrivileges=true
 PrivateTmp=true
-ProtectSystem=strict
+ProtectSystem=full
 ProtectHome=true
-ReadWritePaths=/opt/appruth/uploads /var/tmp
+ReadWritePaths=/opt/appruth/uploads /var/tmp /etc/appruth
 
 [Install]
 WantedBy=multi-user.target
+
